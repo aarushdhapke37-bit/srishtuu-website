@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHUBH VIVAH! ❤️</title>
+    <link rel="stylesheet" href="wedding_styles.css"> 
+</head>
+<body>
+    <div class="flower-container-wedding"></div>
+
+    <h1>SHUBH MANGAL SAAVDHAAN! 🔔</h1>
+
+    <div class="mandap-area">
+        <div class="pandit-section">
+            <span class="pandit-icon">🙏</span>
+            <p>VIVAH SAMPANN HUA!</p>
+        </div>
+
+        <div class="couple-display">
+            <img src="couple_photo.jpg" alt="The Newly Wed Couple"> 
+        </div>
+
+    </div>
+    
+    <div id="love-letter-box" class="letter-box hidden-scroll-item">
+        <p>Scroll karke yahan tak pahunchne ke liye Shukriya! <br>Ek chhota sa tohfa kholo!</p>
+        <div class="letter-icon">💌</div>
+    </div>
+    
+    <div style="height: 100vh; background-color: #fff8e1;">
+        <p style="padding-top: 50vh; color: #d84315;">(Thoda aur scroll karein...)</p>
+    </div>
+
+    <div class="baraati-instruments">
+        <span class="baraati-item">🎺</span>
+        <span class="baraati-item">🥁</span>
+        <span class="baraati-item">💃🕺</span>
+        <span class="baraati-item">🎶</span>
+    </div>
+    
+    <div id="letter-modal" class="modal">
+        <div class="modal-content vintage-paper">
+            <span class="close-button">&times;</span>
+            <h2 class="letter-heading">To My Eternal Love, Srishti</h2>
+            
+            <p class="letter-date">December 9, 2025</p>
+            
+            <div class="letter-body">
+                <p>
+                    Meri Pyaari Srishtuu,
+                </p>
+                
+            
+                hello my nayi naveli dulhan!!! i lovee youu soo muchh jaanu and i"ll love you till etternity i wish aap hamesha mere pyaar me uljhi raho i wish the best for you jaanu i pray to god ki aap meri biwi banke hamesha raho iss janam nahi agle aur 7 janmon tak happy wedding jaanu ab aap hamesha ke liye phas gyi ho mere saath abb aaapko iss don ke changul se koi nhi nikal skta HAHAHHAAHAHAHHA 
+                </p>
+                <p>
+                    TUJHME RAB DIKHTA HAI YAARA MAI KYAA KARU SAJDE SAR JHUKTA HAI YAARA MAI KYA KARU, yes baby this is me everytime when i see you aisa lagta hai ki swarg se utri hue kokil kanthi apsara aayi ho i am sooooo soooooooo soooooooooooo gratefull to have a woman like you in my life baby i want ki aap aise hi hamesha mere saath raho meri madamjii banke meri godess banke meri maalkin banke aur mujhpe hukum karti raho cause aapka hukum sar aapkho pe MADAMJIII<3 
+                </p>
+                <p>
+                    Tum hamesha meri rahogi.
+                </p>
+                <p class="signature">
+                    Infinite love,<br>
+                    FROM YOURS ONLY AALOOJIII
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS to start the flower shower animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.flower-container-wedding');
+            const flowers = ['🌼', '🧡', '✨', '🌹', '💛']; 
+            const totalFlowers = 70;
+
+            for (let i = 0; i < totalFlowers; i++) {
+                const flower = document.createElement('span');
+                flower.classList.add('flower-wedding');
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                flower.style.animationDelay = (Math.random() * 5) + 's'; 
+                container.appendChild(flower);
+            }
+        });
+
+        // --- Scroll and Letter Logic ---
+        
+        const letterBox = document.getElementById('love-letter-box');
+        const letterModal = document.getElementById('letter-modal');
+        const closeButton = document.querySelector('.close-button');
+
+        // 1. Scroll Detection Logic (Shows the letterbox when halfway down the page)
+        window.addEventListener('scroll', () => {
+            // Document height
+            const documentHeight = document.documentElement.scrollHeight;
+            // Window height
+            const windowHeight = window.innerHeight;
+            // Scroll position
+            const scrollPosition = window.scrollY;
+            
+            // Show the letterbox when the user scrolls past the main mandap area
+            // We'll use 300px as a rough estimate for the main content area height.
+            if (scrollPosition > 300) {
+                letterBox.classList.remove('hidden-scroll-item');
+                letterBox.classList.add('fade-in-item');
+            } else {
+                letterBox.classList.add('hidden-scroll-item');
+                letterBox.classList.remove('fade-in-item');
+            }
+        });
+
+        // 2. Click Logic (Opens the modal)
+        letterBox.addEventListener('click', () => {
+            letterModal.style.display = 'block';
+        });
+
+        // 3. Close Modal Logic
+        closeButton.addEventListener('click', () => {
+            letterModal.style.display = 'none';
+        });
+
+        // Close when clicking outside the modal
+        window.addEventListener('click', (event) => {
+            if (event.target === letterModal) {
+                letterModal.style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>

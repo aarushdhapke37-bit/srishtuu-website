@@ -1,0 +1,122 @@
+/* Styling for the second page (matches the welcome theme) */
+body {
+    font-family: 'Comic Sans MS', cursive; /* Consistent Font */
+    background-color: #fce4ec; /* Baby Pink Background */
+    color: #333;
+    /* Centering the content on the screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 20px;
+    /* Soft shadow with a pink tint */
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+    max-width: 600px;
+    width: 90%;
+}
+
+h1 {
+    color: #ff69b4; /* Consistent Hot Pink */
+    font-size: 2.5em; /* Slightly larger question */
+    margin-bottom: 40px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px; /* Makes buttons pill-shaped (cuter) */
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    flex-grow: 1;
+    font-family: inherit; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle 3D lift */
+}
+
+/* YES BUTTON STYLING */
+.yes-button {
+    background-color: #ff69b4; /* Hot Pink */
+    color: white;
+    box-shadow: 0 4px #d1478e; /* Darker pink for 3D effect */
+}
+
+.yes-button:hover {
+    background-color: #d1478e;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px #d1478e;
+}
+
+/* NO BUTTON STYLING */
+.no-button {
+    background-color: #fffaf0; /* Creamy color */
+    color: #800080; /* Deep Purple text */
+    border: 2px solid #ffb6c1; /* Light Pink Border */
+    box-shadow: 0 4px #ffb6c1;
+}
+
+.no-button:hover {
+    background-color: #f0e6f0;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px #ffb6c1;
+}
+
+/* Style for the suspense/hidden messages */
+.hidden-message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    display: none; 
+}
+
+#suspense-text {
+    background-color: #fffaf0; 
+    color: #800080; /* Deep Purple text */
+    border: 2px dashed #ffb6c1;
+}
+
+.final-message {
+    background-color: #ffe0b2; /* Light orange for drama */
+    color: #cc0000; /* Dark red text */
+    font-weight: bold;
+    border: 3px solid #cc0000; /* Dramatic Border */
+}
+
+/* CSS Keyframe for the flashing animation */
+@keyframes flash {
+    0% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    100% { transform: scale(1.1); box-shadow: 0 0 20px #ff69b4; } /* Stronger theme color glow */
+}
+
+/* Final Acceptance Page (When she clicks YES) */
+.final-acceptance {
+    background-color: #fff;
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.5); 
+    animation: pulse 1s infinite alternate;
+}
+
+.final-acceptance h1 {
+    color: #800080; 
+    font-size: 3em;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}

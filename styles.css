@@ -1,0 +1,169 @@
+/* General Body Styles (Theme Color: Light Pink) */
+body {
+    font-family: 'Comic Sans MS', cursive; 
+    background-color: #fce4ec; /* Light pink background */
+    color: #4a4a4a;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Styles the initial ribbon curtain that covers the screen */
+#ribbon-curtain {
+    width: 100%;
+    height: 100vh;
+    background-color: #ffb6c1; /* Soft rosy color */
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; 
+    text-align: center;
+    transition: opacity 1s ease-out; 
+}
+
+#ribbon-curtain h1 {
+    color: #800080; /* Deep Purple */
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.ribbon-design {
+    font-size: 5em; 
+    margin: 20px 0;
+}
+
+#cut-ribbon-button {
+    padding: 15px 30px;
+    background-color: #800080; /* Deep Purple */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 4px #4b0082;
+    transition: background-color 0.2s;
+}
+
+#cut-ribbon-button:hover {
+    background-color: #4b0082;
+}
+
+/* ------------------- KITTEN SURPRISE STYLES ------------------- */
+
+.hidden {
+    display: none !important; 
+}
+
+#kitten-surprise {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+    margin-top: -10vh; 
+    background-color: #fce4ec; /* Matches body for blend */
+}
+
+#kitten-surprise h2 {
+    color: #ff69b4; /* Hot Pink */
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+.kitten-box {
+    background-color: transparent; 
+    border: none; 
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    box-shadow: none; 
+}
+
+/* KITTEN PICTURE ANIMATION STYLING */
+.kitten-image {
+    width: 200px; 
+    height: auto; 
+    display: block;
+    margin: 0 auto 15px auto; 
+    border: none; 
+    transform: scale(0.1); /* Starts small */
+    opacity: 0; /* Starts hidden */
+    transition: all 1s ease-out; 
+}
+
+.animated-image.grow {
+    transform: scale(1); /* Grows to full size */
+    opacity: 1; 
+}
+
+/* Main Content Area */
+.main-content {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.main-content h1 {
+    color: #800080;
+    border-bottom: 2px solid #ff69b4;
+    padding-bottom: 10px;
+    font-size: 2em;
+}
+
+/* DOOR LINK STYLING */
+#next-step {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #ffb6c1;
+    opacity: 0; 
+    transition: opacity 0.5s ease-in;
+}
+
+#next-step.show {
+    opacity: 1; 
+}
+
+.door-link {
+    display: block;
+    font-size: 5em; 
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.2s;
+}
+
+.door-link:hover {
+    transform: scale(1.1); 
+}
+
+/* Flower Animation */
+.flower-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    overflow: hidden;
+    z-index: 500; 
+}
+
+.flower {
+    position: absolute;
+    color: #ff69b4; 
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0.5; }
+}

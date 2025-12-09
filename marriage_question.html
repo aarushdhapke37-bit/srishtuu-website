@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Most Important Question!</title>
+    <link rel="stylesheet" href="question_styles.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1>Meri Biwi Banogi? ❤️</h1>
+
+        <div class="button-group">
+            <button id="yes-button" class="yes-button">Haan! Bilkul!</button>
+
+            <button id="no-button" class="no-button">Nahi, abhi nahi...</button>
+        </div>
+        
+        <p id="suspense-text" class="hidden-message"></p>
+        <p id="no-message" class="hidden-message final-message"></p>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no-button');
+        const yesButton = document.getElementById('yes-button');
+        const suspenseText = document.getElementById('suspense-text');
+        const noMessage = document.getElementById('no-message');
+
+        // Logic for the playful 'NO' button
+        noButton.addEventListener('click', () => {
+            
+            // 1. Start Suspense Text
+            noButton.disabled = true; // Temporarily disable button to prevent re-click
+            noButton.style.opacity = '0.5';
+
+            suspenseText.textContent = 'Computer jii, NO option pe taala lagaya jaaye... 🔒';
+            suspenseText.style.display = 'block';
+            
+            // 2. Wait for a moment to build suspense
+            setTimeout(() => {
+                
+                // 3. Update the 'No' button dramatically
+                noButton.textContent = '❌ Locked! ❌';
+                noButton.style.backgroundColor = '#800080'; // Deep Purple (Theme Color)
+                noButton.style.color = 'white';
+                noButton.style.opacity = '1';
+                
+                // 4. Display the funny final message
+                suspenseText.style.display = 'none';
+                noMessage.innerHTML = "<strong>GALAT JAWAAB!!! 🤦‍♂️</strong> Rishte mein toh hum tumhare Daddy lagte hain, aur tum hamein Future Daddy banne se rok rahi ho? Ab aapke paas koi upaaye nahin bacha, jaldi se YES pe click kijiye!";
+                noMessage.style.display = 'block';
+
+                // 5. Make the YES button visually dominant
+                yesButton.style.animation = 'flash 0.5s infinite alternate'; 
+                yesButton.focus();
+
+            }, 2000); // 2 seconds delay for suspense
+        });
+
+        // Logic for the 'YES' button
+        yesButton.addEventListener('click', () => {
+             // REDIRECTION TO WEDDING PAGE
+             window.location.href = 'wedding_page.html';
+        });
+    </script>
+</body>
+</html>
